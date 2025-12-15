@@ -1,6 +1,10 @@
 import os
 from tkinter import *
 from tkinter import ttk
+from src.database import database
+
+# database
+cur = database
 
 # open window for authorization users
 def open_autouser():
@@ -22,7 +26,7 @@ def open_autouser():
     entry_pass = ttk.Entry(user_auto)
     entry_pass.pack()
 
-    btn_auto = Button(user_auto, text="Войти", command=authorization_user)
+    btn_auto = Button(user_auto, text="Войти", font=14, command=authorization_user)
     btn_auto.pack()
 
 # authorization
