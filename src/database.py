@@ -5,26 +5,31 @@ import hashlib
 import hmac
 
 # database
-database =  sqlite3.connect("database.db")
+database = sqlite3.connect("database.db")
 cur = database.cursor()
 
 # create table adress table
-# cur.execute("""if not exists CREATE TABLE adress_table(
-#             id int Primary key,
-#             title varchar, 
-#             IP_adress INT, 
-#             port INT)""")
+cur.execute("""CREATE TABLE IF NOT EXISTS adress_table(
+             id int Primary key,
+             title varchar, 
+             IP_adress INT, 
+             port INT)""")
 
 # create table users
-# cur.execute("""CREATE TABLE users(
-#             id int Primary key,
-#             username varchar(255),
-#             password BLOB,
-#             salt BLOB)
-# """)
+cur.execute("""CREATE TABLE IF NOT EXISTS users(
+             id int Primary key,
+             username varchar(255),
+             password varchar(255)
+            )
+ """)
 
 # Commands tables
-cur.execute("INSERT INTO users(id, username, password) VALUES(1, 'admin', 'root')")
+# cur.execute("INSERT INTO users(username, password) VALUES(?, ?)", ('admin', 'root'))
+# cur.execute("INSERT INTO users(id, username, password) VALUES(2, 'user', 'user')")
+# cur.execute('DELETE FROM users(id, username, password)', ('NULL', 'admin', 'root'))
+
+database.commit()
+database.close()
 
 # functions
 def hash_password(password: str) -> tuple[bytes, bytes]:
